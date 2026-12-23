@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-default-store="anwar-aljuntain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- منع أرشفة لوحة الإدارة في محركات البحث -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#0b1f14" />
+  <title>لوحة إدارة الكتالوج | محلات أنوار الجنتين</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e6b3a'/%3E%3Cpath d='M32 14c-8.8 0-16 6.8-16 15.2 0 5.6 3.2 10.5 8 13.1V47h16v-4.7c4.8-2.6 8-7.5 8-13.1C48 20.8 40.8 14 32 14z' fill='%23facc15'/%3E%3Crect x='25' y='49' width='14' height='4' rx='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://scumszysdoukmzseaewe.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f3;
+      --surface: #ffffff;
+      --surface-soft: #f6f9f7;
+      --text: #0f172a;
+      --muted: #52606d;
+      --border: #d8e1dc;
+      --border-strong: #b8c6be;
+
+      /* Dynamic Theme Tokens (Defaults: أنوار الجنتين) */
+      --primary: #0e6b3a;
+      --primary-dark: #084c29;
+      --primary-soft: #e6f4ec;
+      --accent: #eab308;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    .container { width: 100%; max-width: 800px; margin: 0 auto; padding: 14px; }
+    @media (min-width: 700px) { .container { padding: 20px 18px; } }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      display: grid;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 { margin: 0; font-size: 1.24rem; font-weight: 800; line-height: 1.3; }
+    .header p { margin: 3px 0 0; font-size: 0.84rem; color: rgba(255, 255, 255, 0.85); }
+
+    .slug-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.72rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+    }
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #facc15; }
+    .conn-pill.ok .conn-dot { background: #4ade80; }
+    .conn-pill.err .conn-dot { background: #f87171; }
+
+    .header-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: var(--primary-dark); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    /* Diagnostic Banner */
+    .diag-banner {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .diag-banner.show { display: block; }
+    .diag-banner strong { display: block; margin-bottom: 4px; color: #78350f; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    details.settings-card > summary {
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.settings-card > summary::-webkit-details-marker { display: none; }
+    details.settings-card > summary::after { content: "عرض / تعديل ▾"; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    details.settings-card[open] > summary::after { content: "إخفاء ▴"; }
+    details.settings-card .settings-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; gap: 12px; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+
+    .edit-mode-badge {
+      display: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .edit-mode-badge.show { display: inline-block; }
+
+    /* Form Controls */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.93rem;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 42px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+    .ltr-input { direction: ltr; text-align: left; }
+    .helper-text { margin-top: 4px; font-size: 0.76rem; color: var(--muted); }
+
+    .path-preview {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.76rem;
+      color: #334155;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    details.seo-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+    }
+    details.seo-details summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); user-select: none; }
+    details.seo-details .inner { margin-top: 12px; display: grid; gap: 12px; }
+
+    .checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; margin: 0; }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    /* File Dropzone */
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-soft);
+      transition: border-color 0.16s ease, background 0.16s ease;
+      cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .dropzone-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .dropzone-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+
+    .compression-badge {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+    .compression-badge.show { display: block; }
+
+    /* Brand Identity Preview Box (styled dynamically per brand config) */
+    .preview-box {
+      margin-top: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      min-height: 130px;
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      transition: all 0.2s ease;
+    }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 10px; object-fit: contain; }
+    .preview-tag { font-size: 0.74rem; font-weight: 800; opacity: 0.92; direction: ltr; }
+
+    .url-row { display: flex; gap: 8px; }
+    .btn-clear-url {
+      flex-shrink: 0;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .list-search-wrap { width: 100%; }
+    @media (min-width: 560px) { .list-search-wrap { max-width: 300px; } }
+
+    /* Buttons */
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .actions-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 500px) { .actions-3 { grid-template-columns: 1fr 1fr; } }
+
+    button.btn {
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.16s ease, background 0.16s ease;
+    }
+    button.btn:active { transform: scale(0.98); }
+    button.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-save { background: var(--primary); color: #ffffff; }
+    .btn-save:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-reset { background: var(--surface-soft); color: #334155; border: 1px solid var(--border-strong); }
+
+    /* Status Alert */
+    .status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      display: none;
+      line-height: 1.55;
+    }
+    .status.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .status.info { display: block; background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; }
+    .status.err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    /* Filter Pills */
+    .mini-filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin: 10px 0 6px;
+      scrollbar-width: none;
+    }
+    .mini-filters::-webkit-scrollbar { display: none; }
+    .mini-chip {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    /* List Items */
+    .list-item {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #eef2f0;
+    }
+    .list-item:last-child { border-bottom: 0; }
+    .list-thumb {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .list-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .list-meta { flex: 1; min-width: 0; }
+    .list-title { font-weight: 800; font-size: 0.9rem; line-height: 1.35; word-break: break-word; }
+    .list-sub { color: var(--muted); font-size: 0.77rem; margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .sku-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      direction: ltr;
+      font-size: 0.73rem;
+      color: var(--primary-dark);
+    }
+    .list-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .btn-sm { padding: 7px 10px; border: 0; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-edit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .btn-delete { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .btn-delete.confirming { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+    @media (max-width: 480px) {
+      .list-item { align-items: flex-start; }
+      .list-actions { flex-direction: column; }
+      .btn-sm { width: 64px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1 id="admin-heading">لوحة إدارة المنتجات — أنوار الجنتين</h1>
+          <p>إضافة وتعديل المنتجات مع ضغط الصور WebP وتسمية ثابتة معزولة لكل متجر.</p>
+          <span class="slug-badge" id="store-slug-badge">store: anwar-aljuntain</span>
+        </div>
+        <span id="conn-pill" class="conn-pill">
+          <span class="conn-dot"></span>
+          <span id="conn-text">جاري الاتصال...</span>
+        </span>
+      </div>
+      <div class="header-links">
+        <a href="./index.html" id="open-catalog-link" class="hdr-btn">فتح الكتالوج</a>
+        <button type="button" id="export-sitemap-btn" class="hdr-btn">تصدير sitemap.xml</button>
+        <button type="button" id="export-robots-btn" class="hdr-btn">تصدير robots.txt</button>
+        <button type="button" id="refresh-btn" class="hdr-btn">تحديث القائمة</button>
+      </div>
+    </header>
+
+    <div class="stats-row" aria-label="إحصائيات الكتالوج">
+      <div class="stat-card"><div id="stat-total" class="stat-num">-</div><div class="stat-label">إجمالي المنتجات</div></div>
+      <div class="stat-card"><div id="stat-with-img" class="stat-num">-</div><div class="stat-label">بصورة جاهزة</div></div>
+      <div class="stat-card"><div id="stat-missing-img" class="stat-num">-</div><div class="stat-label">بدون صورة</div></div>
+    </div>
+
+    <div id="diag-banner" class="diag-banner" role="alert"></div>
+
+    <!-- Store Identity, Colors, WhatsApp & SEO Settings (Multi-Tenant Ready) -->
+    <details class="card settings-card" id="store-settings-card">
+      <summary>إعدادات المتجر والهوية البصرية وSEO</summary>
+      <div class="settings-body">
+        <div class="grid grid-2">
+          <div>
+            <label for="st-name">اسم المتجر</label>
+            <input id="st-name" type="text" />
+          </div>
+          <div>
+            <label for="st-whatsapp">رقم الواتساب (دولي بدون +)</label>
+            <input id="st-whatsapp" class="ltr-input" type="text" placeholder="967770000000" />
+          </div>
+        </div>
+
+        <div>
+          <label for="st-tagline">العنوان الفرعي / الشعار</label>
+          <input id="st-tagline" type="text" placeholder="أدوات كهربائية • طاقة شمسية • إنارة" />
+        </div>
+
+        <div>
+          <label for="st-desc">وصف المتجر لمحركات البحث (Meta Description)</label>
+          <textarea id="st-desc"></textarea>
+        </div>
+
+        <div class="grid grid-3">
+          <div>
+            <label for="st-primary">اللون الأساسي</label>
+            <input id="st-primary" type="color" value="#0e6b3a" />
+          </div>
+          <div>
+            <label for="st-primary-dark">اللون الداكن</label>
+            <input id="st-primary-dark" type="color" value="#084c29" />
+          </div>
+          <div>
+            <label for="st-accent">اللون المساعد (Accent)</label>
+            <input id="st-accent" type="color" value="#eab308" />
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <label for="st-domain">النطاق المخصص (Canonical / Sitemap)</label>
+            <input id="st-domain" class="ltr-input" type="url" placeholder="https://anwaraljuntain.com" />
+          </div>
+          <div>
+            <label for="st-currency">العملة الافتراضية</label>
+            <select id="st-currency">
+              <option value="YER">ريال يمني (YER)</option>
+              <option value="SAR">ريال سعودي (SAR)</option>
+              <option value="USD">دولار (USD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <label for="st-logo">رابط الشعار (Logo URL اختياري)</label>
+            <input id="st-logo" class="ltr-input" type="url" placeholder="https://..." />
+          </div>
+          <div>
+            <label for="st-og">رابط صورة المشاركة (OG Cover 1200×630)</label>
+            <input id="st-og" class="ltr-input" type="url" placeholder="https://anwaraljuntain.com/og-cover.webp" />
+          </div>
+        </div>
+
+        <div>
+          <label for="st-keywords">كلمات SEO المفتاحية (مفصولة بفاصلة)</label>
+          <input id="st-keywords" type="text" />
+        </div>
+
+        <div>
+          <label for="st-categories">الأقسام (مفصولة بفاصلة , أو ،)</label>
+          <input id="st-categories" type="text" placeholder="سباكة, كهرباء, إنارة, طاقة شمسية" />
+        </div>
+
+        <div>
+          <label for="st-brands">العلامات التجارية والألوان (JSON)</label>
+          <textarea id="st-brands" class="ltr-input" style="min-height: 110px; font-family: monospace; font-size: 0.78rem;"></textarea>
+          <div class="helper-text">كل علامة تحتوي على: <code>name, bg, text, accent, border, frame</code>.</div>
+        </div>
+
+        <div class="actions-3">
+          <button type="button" class="btn btn-save" id="save-store-btn">حفظ إعدادات المتجر</button>
+          <button type="button" class="btn btn-reset" id="copy-store-sql-btn">نسخ SQL لتحديث الإعدادات</button>
+        </div>
+        <div id="store-status" class="status" role="status"></div>
+      </div>
+    </details>
+
+    <!-- Product Form -->
+    <form id="product-form" class="card" novalidate>
+      <div class="card-title-row">
+        <h2 id="form-heading">إضافة منتج جديد</h2>
+        <span id="edit-mode-badge" class="edit-mode-badge">وضع التعديل</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div>
+          <label for="code">كود المنتج (SKU) *</label>
+          <input id="code" class="ltr-input" type="text" required autocomplete="off" placeholder="J17" />
+          <div class="helper-text">أحرف إنجليزية وأرقام فقط (مثال: J17 أو V-105).</div>
+        </div>
+        <div>
+          <label for="brand">العلامة التجارية</label>
+          <select id="brand"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 12px;">
+        <div>
+          <label for="name">اسم المنتج (وصفي لـ SEO) *</label>
+          <input id="name" type="text" required placeholder="مثال: لي استيل ضوء 60 سم" />
+        </div>
+        <div>
+          <label for="category">القسم *</label>
+          <select id="category"></select>
+        </div>
+      </div>
+
+      <details class="seo-details" id="seo-details">
+        <summary>تفاصيل إضافية لتحسين الظهور في جوجل (الوصف، السعر، التوفر)</summary>
+        <div class="inner">
+          <div>
+            <label for="description">وصف مختصر للمنتج (اختياري)</label>
+            <textarea id="description" placeholder="اكتب المواصفات الرئيسية مثل القدرة، المقاس، الاستخدام..."></textarea>
+          </div>
+          <div class="grid grid-3">
+            <div>
+              <label for="price">السعر (اختياري)</label>
+              <input id="price" type="number" step="0.01" min="0" placeholder="0" class="ltr-input" />
+            </div>
+            <div>
+              <label for="currency">العملة</label>
+              <select id="currency">
+                <option value="YER">ريال يمني (YER)</option>
+                <option value="SAR">ريال سعودي (SAR)</option>
+                <option value="USD">دولار (USD)</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end; padding-bottom:8px;">
+              <label class="checkbox-row">
+                <input id="in_stock" type="checkbox" checked />
+                متوفر في المخزون
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div style="margin-top: 12px;">
+        <label for="image_file">صورة المنتج (ضغط تلقائي WebP حتى عرض 1100px)</label>
+        <div id="dropzone" class="dropzone">
+          <input id="image_file" type="file" accept="image/*" />
+          <div class="dropzone-title">اضغط لالتقاط صورة أو اختيارها من الجوال</div>
+          <div class="dropzone-sub">أو اسحب الصورة وأفلتها هنا (JPG / PNG / WebP)</div>
+        </div>
+        <div id="compression-badge" class="compression-badge"></div>
+        <div id="path-preview" class="path-preview">مسار الملف الثابت: anwar-aljuntain/jhg-item.webp</div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label for="image_url">رابط الصورة الحالي (يُحدَّث تلقائياً عند الرفع)</label>
+        <div class="url-row">
+          <input id="image_url" class="ltr-input" type="url" placeholder="https://..." />
+          <button type="button" id="clear-url-btn" class="btn-clear-url" title="مسح الرابط">مسح</button>
+        </div>
+      </div>
+
+      <div id="preview-box" class="preview-box">
+        <img id="preview-img" src="" alt="معاينة المنتج" style="display:none;" />
+        <div id="preview-text" class="helper-text" style="color:inherit; margin:0;">لا توجد صورة محددة للمعاينة</div>
+        <div id="preview-tag" class="preview-tag"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-save" id="save-btn">حفظ المنتج</button>
+        <button type="button" class="btn btn-reset" id="reset-btn">إلغاء / تفريغ</button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- Saved Products -->
+    <section class="card" aria-label="المنتجات المحفوظة">
+      <div class="card-title-row" style="margin-bottom: 10px;">
+        <h2>المنتجات المحفوظة</h2>
+        <div class="list-search-wrap">
+          <input id="search" type="search" placeholder="ابحث بالكود أو الاسم أو القسم..." />
+        </div>
+      </div>
+      <div class="mini-filters" id="list-brand-filters"></div>
+      <div id="products-list" class="helper-text">جاري تحميل المنتجات...</div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    // =========================================================
+    // إعدادات Supabase (المفتاح العام فقط — لا تضع أي مفتاح سري هنا!)
+    // =========================================================
+    const SUPABASE_URL = 'https://scumszysdoukmzseaewe.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_0VmCk8A7wkQOm4NkWLkHdQ_EBTjekf9';
+    const DEFAULT_STORE_SLUG = document.documentElement.dataset.defaultStore || 'anwar-aljuntain';
+    const BUCKET_NAME = 'product-images';
+    const MAX_IMAGE_WIDTH = 1100;
+    const MAX_IMAGE_HEIGHT = 1600;
+    const MAX_RAW_FILE_BYTES = 25 * 1024 * 1024;
+
+    const DOMAIN_SLUG_MAP = {
+      'anwaraljuntain.com': 'anwar-aljuntain',
+      'www.anwaraljuntain.com': 'anwar-aljuntain'
+    };
+
+    const FALLBACK_STORE = {
+      slug: 'anwar-aljuntain',
+      name: 'محلات أنوار الجنتين للتجارة',
+      tagline: 'أدوات كهربائية • طاقة شمسية • إنارة • سباكة • عدد وأدوات • مواد بناء',
+      description: 'تصفح الكتالوج الإلكتروني الرسمي لمحلات أنوار الجنتين للتجارة: أدوات كهربائية، منظومات طاقة شمسية، إنارة، سباكة، عدد ومواد بناء.',
+      primary_color: '#0e6b3a',
+      primary_dark: '#084c29',
+      accent_color: '#eab308',
+      logo_url: '',
+      og_image_url: 'https://anwaraljuntain.com/og-cover.webp',
+      whatsapp_number: '',
+      custom_domain: 'https://anwaraljuntain.com',
+      default_currency: 'YER',
+      seo_keywords: 'أنوار الجنتين, أدوات كهربائية, طاقة شمسية, إنارة, سباكة, مواد بناء, JHG, VERTEX, AL-AMEER, C-TORCH',
+      brands: [
+        { name: 'JHG', bg: '#1d4ed8', text: '#ffffff', accent: '#ffffff', border: '#60a5fa', frame: 'linear-gradient(180deg, #eff6ff 0%, #ffffff 100%)', previewText: '#1e3a8a' },
+        { name: 'VERTEX', bg: '#0b140e', text: '#facc15', accent: '#15803d', border: '#15803d', frame: 'linear-gradient(180deg, #ecfdf5 0%, #f7fee7 100%)', previewBg: 'linear-gradient(180deg, #0b140e 0%, #14532d 100%)', previewText: '#fef08a' },
+        { name: 'AL-AMEER', bg: '#111827', text: '#fdba74', accent: '#f97316', border: '#065f46', frame: 'linear-gradient(180deg, #ecfdf5 0%, #fff7ed 100%)', previewBg: 'linear-gradient(180deg, #0f172a 0%, #065f46 100%)', previewText: '#ffedd5' },
+        { name: 'C-TORCH', bg: '#334155', text: '#fde68a', accent: '#d97706', border: '#d97706', frame: 'linear-gradient(180deg, #f1f5f9 0%, #fffbeb 100%)', previewBg: 'linear-gradient(180deg, #1e293b 0%, #334155 100%)', previewText: '#fef3c7' }
+      ],
+      categories: ['سباكة', 'كهرباء', 'إنارة', 'طاقة شمسية', 'عدد وأدوات', 'مواد بناء', 'أجهزة', 'إلكترونيات']
+    };
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Elements
+    const connPill = document.getElementById('conn-pill');
+    const connText = document.getElementById('conn-text');
+    const diagBanner = document.getElementById('diag-banner');
+    const adminHeading = document.getElementById('admin-heading');
+    const storeSlugBadge = document.getElementById('store-slug-badge');
+    const openCatalogLink = document.getElementById('open-catalog-link');
+
+    const form = document.getElementById('product-form');
+    const formHeading = document.getElementById('form-heading');
+    const editModeBadge = document.getElementById('edit-mode-badge');
+    const codeEl = document.getElementById('code');
+    const brandEl = document.getElementById('brand');
+    const nameEl = document.getElementById('name');
+    const categoryEl = document.getElementById('category');
+    const descEl = document.getElementById('description');
+    const priceEl = document.getElementById('price');
+    const currencyEl = document.getElementById('currency');
+    const inStockEl = document.getElementById('in_stock');
+    const imageUrlEl = document.getElementById('image_url');
+    const imageFileEl = document.getElementById('image_file');
+    const dropzone = document.getElementById('dropzone');
+    const compressionBadge = document.getElementById('compression-badge');
+    const pathPreview = document.getElementById('path-preview');
+
+    const previewBox = document.getElementById('preview-box');
+    const previewImg = document.getElementById('preview-img');
+    const previewText = document.getElementById('preview-text');
+    const previewTag = document.getElementById('preview-tag');
+
+    const statusEl = document.getElementById('status');
+    const storeStatusEl = document.getElementById('store-status');
+    const saveBtn = document.getElementById('save-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const searchEl = document.getElementById('search');
+    const listBrandFiltersEl = document.getElementById('list-brand-filters');
+    const listEl = document.getElementById('products-list');
+
+    const statTotalEl = document.getElementById('stat-total');
+    const statWithImgEl = document.getElementById('stat-with-img');
+    const statMissingImgEl = document.getElementById('stat-missing-img');
+
+    // Store settings inputs
+    const stNameEl = document.getElementById('st-name');
+    const stWhatsappEl = document.getElementById('st-whatsapp');
+    const stTaglineEl = document.getElementById('st-tagline');
+    const stDescEl = document.getElementById('st-desc');
+    const stPrimaryEl = document.getElementById('st-primary');
+    const stPrimaryDarkEl = document.getElementById('st-primary-dark');
+    const stAccentEl = document.getElementById('st-accent');
+    const stDomainEl = document.getElementById('st-domain');
+    const stCurrencyEl = document.getElementById('st-currency');
+    const stLogoEl = document.getElementById('st-logo');
+    const stOgEl = document.getElementById('st-og');
+    const stKeywordsEl = document.getElementById('st-keywords');
+    const stCategoriesEl = document.getElementById('st-categories');
+    const stBrandsEl = document.getElementById('st-brands');
+
+    // State
+    let activeStore = { ...FALLBACK_STORE };
+    let usedQueryStoreParam = false;
+    let storeId = null;
+    let allProducts = [];
+    let supportsExtendedCols = true;
+    let editingOriginalCode = null;
+    let editingOriginalUrl = null;
+    let activeObjectUrl = null;
+    let listBrandFilter = 'ALL';
+    let pendingDeleteCode = null;
+
+    // Helpers
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function escapeXml(value) {
+      return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+    function escapeSqlStr(value) {
+      return String(value ?? '').replace(/'/g, "''");
+    }
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+    function sanitizeSlug(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    }
+    function slugifySegment(str, fallback = 'item') {
+      const cleaned = String(str || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/-+/g, '-').replace(/^[-_]+|[-_]+$/g, '');
+      return cleaned || fallback;
+    }
+
+    function resolveRequestedStoreSlug() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = sanitizeSlug(params.get('store'));
+      if (fromQuery) { usedQueryStoreParam = true; return { slug: fromQuery, mode: 'query' }; }
+      const pathMatch = window.location.pathname.match(/^\/s\/([a-zA-Z0-9_-]+)\/admin\/?$/);
+      if (pathMatch) return { slug: sanitizeSlug(pathMatch[1]), mode: 'path' };
+      const host = window.location.hostname.toLowerCase();
+      if (DOMAIN_SLUG_MAP[host]) return { slug: DOMAIN_SLUG_MAP[host], mode: 'domain' };
+      return { slug: DEFAULT_STORE_SLUG, mode: 'default' };
+    }
+
+    function normalizeOrigin(url) {
+      const clean = String(url || '').trim().replace(/\/+$/, '');
+      if (/^https?:\/\//i.test(clean)) return clean;
+      if (clean) return `https://${clean}`;
+      return window.location.origin;
+    }
+
+    function getStoreFolderSlug() {
+      return sanitizeSlug(activeStore.slug) || DEFAULT_STORE_SLUG;
+    }
+
+    function buildStableStoragePath(brand, productCode, ext = 'webp') {
+      const folder = getStoreFolderSlug();
+      const cleanBrand = slugifySegment(brand, 'item');
+      const cleanCode = slugifySegment(productCode, 'item');
+      return `${folder}/${cleanBrand}-${cleanCode}.${ext}`;
+    }
+
+    function extractStoragePathFromUrl(url) {
+      if (!url) return null;
+      const marker = `/storage/v1/object/public/${BUCKET_NAME}/`;
+      const idx = url.indexOf(marker);
+      if (idx === -1) return null;
+      const raw = url.slice(idx + marker.length).split('?')[0].split('#')[0];
+      try { return decodeURIComponent(raw); } catch { return raw; }
+    }
+
+    function setConnection(state, text) { connPill.className = `conn-pill ${state}`; connText.textContent = text; }
+    function setStatus(msg, type = 'ok', el = statusEl) { el.textContent = msg; el.className = `status ${type}`; }
+    function showDiagnostic(title, body) { diagBanner.innerHTML = `<strong>${escapeHtml(title)}</strong>${escapeHtml(body)}`; diagBanner.classList.add('show'); }
+    function hideDiagnostic() { diagBanner.classList.remove('show'); }
+
+    function formatSupabaseError(err) {
+      const raw = `${err?.message || ''} ${err?.error_description || ''} ${err?.details || ''}`.trim();
+      const code = String(err?.code || '');
+      const folder = getStoreFolderSlug();
+
+      if (/bucket not found/i.test(raw) || /nosuchbucket/i.test(raw)) {
+        return `حاوية التخزين "${BUCKET_NAME}" غير موجودة أو ليست عامة (Public). نفّذ supabase_setup.sql في SQL Editor ثم أعد المحاولة.`;
+      }
+      if (code === '42501' || /permission denied/i.test(raw)) {
+        return 'صلاحيات قاعدة البيانات غير مكتملة (خطأ 42501). تأكد من تشغيل أوامر GRANT و RLS الموجودة في supabase_setup.sql.';
+      }
+      if (/row-level security/i.test(raw)) {
+        return `تم رفض العملية بواسطة سياسة الأمان (RLS) للمتجر "${folder}". لتجار جدد، فعّل Supabase Auth وأضف المستخدم إلى store_members، أو استخدم زر نسخ SQL لإعدادات المتجر.`;
+      }
+      if (code === '42P10' || /no unique or exclusion constraint/i.test(raw)) {
+        return 'ينقص جدول products قيد التفرد UNIQUE (store_id, code). نفّذ supabase_setup.sql.';
+      }
+      if (code === '42703' || code === 'PGRST204') {
+        return 'بعض الأعمدة الاختيارية غير موجودة بعد في قاعدة البيانات. شغّل supabase_setup.sql المحدّث لإضافتها.';
+      }
+      if (/failed to fetch|networkerror/i.test(raw)) {
+        return 'تعذر الاتصال بالخادم. تحقق من اتصال الإنترنت ثم أعد المحاولة.';
+      }
+      return raw || 'حدث خطأ غير متوقع.';
+    }
+
+    // Apply Dynamic Tenant Theme & Form Options
+    function applyStoreToAdmin(store) {
+      activeStore = store;
+      const root = document.documentElement;
+      const primary = /^#[0-9a-fA-F]{3,8}$/.test(store.primary_color || '') ? store.primary_color : '#0e6b3a';
+      const primaryDark = /^#[0-9a-fA-F]{3,8}$/.test(store.primary_dark || '') ? store.primary_dark : '#084c29';
+      const accent = /^#[0-9a-fA-F]{3,8}$/.test(store.accent_color || '') ? store.accent_color : '#eab308';
+
+      root.style.setProperty('--primary', primary);
+      root.style.setProperty('--primary-dark', primaryDark);
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--primary-soft', `color-mix(in srgb, ${primary} 12%, #ffffff)`);
+
+      document.title = `لوحة إدارة الكتالوج | ${store.name}`;
+      adminHeading.textContent = `لوحة إدارة المنتجات — ${store.name}`;
+      storeSlugBadge.textContent = `store: ${store.slug}`;
+      openCatalogLink.href = usedQueryStoreParam ? `./index.html?store=${encodeURIComponent(store.slug)}` : './index.html';
+
+      populateBrandAndCategorySelects();
+      populateStoreSettingsForm(store);
+      currencyEl.value = store.default_currency || 'YER';
+      updatePathPreview();
+      applyBrandPreviewStyle();
+    }
+
+    function populateBrandAndCategorySelects() {
+      const brands = (Array.isArray(activeStore.brands) ? activeStore.brands : []).map((b) => (typeof b === 'string' ? { name: b } : b)).filter((b) => b?.name);
+      brandEl.innerHTML = brands.length
+        ? brands.map((b) => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('') + `<option value="">بدون علامة</option>`
+        : `<option value="">بدون علامة</option>`;
+
+      const cats = Array.isArray(activeStore.categories) && activeStore.categories.length
+        ? activeStore.categories
+        : ['عام'];
+      categoryEl.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+      listBrandFiltersEl.innerHTML = [
+        `<button type="button" class="mini-chip ${listBrandFilter === 'ALL' ? 'active' : ''}" data-brand="ALL">الكل</button>`,
+        ...brands.map((b) => {
+          const upper = b.name.toUpperCase();
+          return `<button type="button" class="mini-chip ${listBrandFilter === upper ? 'active' : ''}" data-brand="${escapeHtml(upper)}">${escapeHtml(b.name)}</button>`;
+        }),
+        `<button type="button" class="mini-chip ${listBrandFilter === 'NO_IMG' ? 'active' : ''}" data-brand="NO_IMG">بدون صورة</button>`
+      ].join('');
+    }
+
+    function ensureOption(selectEl, value) {
+      if (!value) return;
+      const exists = Array.from(selectEl.options).some((o) => o.value === value);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = value;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    function populateStoreSettingsForm(store) {
+      stNameEl.value = store.name || '';
+      stWhatsappEl.value = store.whatsapp_number || '';
+      stTaglineEl.value = store.tagline || '';
+      stDescEl.value = store.description || '';
+      stPrimaryEl.value = /^#[0-9a-fA-F]{6}$/.test(store.primary_color || '') ? store.primary_color : '#0e6b3a';
+      stPrimaryDarkEl.value = /^#[0-9a-fA-F]{6}$/.test(store.primary_dark || '') ? store.primary_dark : '#084c29';
+      stAccentEl.value = /^#[0-9a-fA-F]{6}$/.test(store.accent_color || '') ? store.accent_color : '#eab308';
+      stDomainEl.value = store.custom_domain || '';
+      stCurrencyEl.value = store.default_currency || 'YER';
+      stLogoEl.value = store.logo_url || '';
+      stOgEl.value = store.og_image_url || '';
+      stKeywordsEl.value = store.seo_keywords || '';
+      stCategoriesEl.value = (Array.isArray(store.categories) ? store.categories : []).join(', ');
+      stBrandsEl.value = JSON.stringify(Array.isArray(store.brands) ? store.brands : [], null, 2);
+    }
+
+    function readStoreSettingsPayload() {
+      let parsedBrands = [];
+      const rawBrands = stBrandsEl.value.trim();
+      if (rawBrands) {
+        parsedBrands = JSON.parse(rawBrands);
+        if (!Array.isArray(parsedBrands)) throw new Error('حقل العلامات التجارية يجب أن يكون مصفوفة JSON [...]');
+      }
+      const categories = stCategoriesEl.value
+        .split(/[,،]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      return {
+        name: stNameEl.value.trim() || activeStore.name,
+        tagline: stTaglineEl.value.trim() || null,
+        description: stDescEl.value.trim() || null,
+        primary_color: stPrimaryEl.value,
+        primary_dark: stPrimaryDarkEl.value,
+        accent_color: stAccentEl.value,
+        whatsapp_number: stWhatsappEl.value.trim().replace(/[^0-9]/g, '') || null,
+        custom_domain: stDomainEl.value.trim() || null,
+        default_currency: stCurrencyEl.value,
+        logo_url: stLogoEl.value.trim() || null,
+        og_image_url: stOgEl.value.trim() || null,
+        seo_keywords: stKeywordsEl.value.trim() || null,
+        categories,
+        brands: parsedBrands
+      };
+    }
+
+    function updatePathPreview() {
+      pathPreview.textContent = `مسار الملف الثابت: ${buildStableStoragePath(brandEl.value, codeEl.value || 'item', 'webp')}`;
+    }
+
+    function applyBrandPreviewStyle() {
+      const selected = brandEl.value;
+      const brands = Array.isArray(activeStore.brands) ? activeStore.brands : [];
+      const match = brands.find((b) => (typeof b === 'string' ? b : b?.name) === selected);
+      previewTag.textContent = selected || activeStore.name;
+
+      if (match && typeof match === 'object') {
+        previewBox.style.background = match.previewBg || match.frame || '#f6f9f7';
+        previewBox.style.borderColor = match.border || match.accent || '#d8e1dc';
+        previewBox.style.color = match.previewText || '#0f172a';
+      } else {
+        previewBox.style.background = 'var(--surface-soft)';
+        previewBox.style.borderColor = 'var(--border)';
+        previewBox.style.color = 'var(--text)';
+      }
+    }
+
+    function revokeTempObjectUrl() {
+      if (activeObjectUrl) { URL.revokeObjectURL(activeObjectUrl); activeObjectUrl = null; }
+    }
+
+    function updatePreview(url, isTempObjectUrl = false) {
+      applyBrandPreviewStyle();
+      if (!isTempObjectUrl) revokeTempObjectUrl();
+      if (url) {
+        previewImg.src = url;
+        previewImg.style.display = 'block';
+        previewText.style.display = 'none';
+      } else {
+        previewImg.removeAttribute('src');
+        previewImg.style.display = 'none';
+        previewText.style.display = 'block';
+        previewText.textContent = 'لا توجد صورة محددة للمعاينة';
+      }
+    }
+
+    previewImg.addEventListener('error', () => {
+      previewImg.style.display = 'none';
+      previewText.style.display = 'block';
+      previewText.textContent = 'تعذر تحميل رابط الصورة للمعاينة';
+    });
+
+    // Cross-browser image compression
+    async function loadDrawableImage(file) {
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          return { source: bmp, width: bmp.width, height: bmp.height, cleanup: () => bmp.close?.() };
+        } catch {
+          try {
+            const bmp = await createImageBitmap(file);
+            return { source: bmp, width: bmp.width, height: bmp.height, cleanup: () => bmp.close?.() };
+          } catch {}
+        }
+      }
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ source: img, width: img.naturalWidth, height: img.naturalHeight, cleanup: () => URL.revokeObjectURL(objUrl) });
+        img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('تعذر قراءة ملف الصورة.')); };
+        img.src = objUrl;
+      });
+    }
+
+    async function compressImage(file) {
+      if (!file.type.startsWith('image/')) throw new Error('الملف المختار ليس صورة صالحة.');
+      if (file.size > MAX_RAW_FILE_BYTES) throw new Error('حجم الصورة كبير جداً (الحد الأقصى قبل الضغط 25MB).');
+      const decoded = await loadDrawableImage(file);
+      try {
+        const scale = Math.min(1, MAX_IMAGE_WIDTH / decoded.width, MAX_IMAGE_HEIGHT / decoded.height);
+        const width = Math.max(1, Math.round(decoded.width * scale));
+        const height = Math.max(1, Math.round(decoded.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('تعذر تهيئة محرك ضغط الصور.');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(decoded.source, 0, 0, width, height);
+
+        let blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+        let mime = 'image/webp';
+        let ext = 'webp';
+        if (!blob || blob.type !== 'image/webp') {
+          blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.84));
+          mime = 'image/jpeg';
+          ext = 'jpg';
+        }
+        if (!blob) throw new Error('فشل ضغط الصورة داخل المتصفح.');
+        return { blob, mime, ext, width, height, originalSize: file.size, compressedSize: blob.size };
+      } finally {
+        decoded.cleanup();
+      }
+    }
+
+    async function uploadCompressedProductImage(file, brand, productCode, previousUrl) {
+      const compressed = await compressImage(file);
+      const savings = Math.max(0, Math.round((1 - compressed.compressedSize / compressed.originalSize) * 100));
+      compressionBadge.textContent = `تم الضغط (${compressed.ext.toUpperCase()}): ${formatBytes(compressed.originalSize)} ← ${formatBytes(compressed.compressedSize)} (توفير ${savings}%) • ${compressed.width}×${compressed.height}px`;
+      compressionBadge.classList.add('show');
+
+      const filePath = buildStableStoragePath(brand, productCode, compressed.ext);
+      const { error: uploadErr } = await supabase.storage
+        .from(BUCKET_NAME)
+        .upload(filePath, compressed.blob, { contentType: compressed.mime, cacheControl: '31536000', upsert: true });
+      if (uploadErr) throw uploadErr;
+
+      const folder = getStoreFolderSlug();
+      const oldPath = extractStoragePathFromUrl(previousUrl);
+      if (oldPath && oldPath !== filePath && oldPath.startsWith(`${folder}/`)) {
+        supabase.storage.from(BUCKET_NAME).remove([oldPath]).catch(() => {});
+      }
+
+      const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(filePath);
+      return { url: `${data.publicUrl}?v=${Math.floor(Date.now() / 1000)}`, filePath };
+    }
+
+    // Store & Products DB Calls
+    async function initStore() {
+      const requested = resolveRequestedStoreSlug();
+      const extCols = 'id, slug, name, tagline, description, primary_color, primary_dark, accent_color, logo_url, og_image_url, whatsapp_number, custom_domain, default_currency, seo_keywords, brands, categories';
+      const baseCols = 'id, slug, name';
+
+      const tryFetch = async (field, val, useExt) => {
+        const q = supabase.from('stores').select(useExt ? extCols : baseCols);
+        return field === 'custom_domain'
+          ? q.ilike('custom_domain', `%${val}%`).limit(1).maybeSingle()
+          : q.eq(field, val).maybeSingle();
+      };
+
+      let dbStore = null;
+      if (requested.mode === 'default' && window.location.hostname && !/localhost|127\.0\.0\.1|netlify\.app$/i.test(window.location.hostname)) {
+        const dRes = await tryFetch('custom_domain', window.location.hostname, true);
+        if (!dRes.error && dRes.data) dbStore = dRes.data;
+      }
+
+      if (!dbStore) {
+        let res = await tryFetch('slug', requested.slug, true);
+        if (res.error && (res.error.code === '42703' || res.error.code === 'PGRST204')) {
+          res = await tryFetch('slug', requested.slug, false);
+        }
+        if (res.error) throw res.error;
+        if (!res.data) throw new Error(`المتجر "${requested.slug}" غير موجود أو غير مفعّل في جدول stores.`);
+        dbStore = res.data;
+      }
+
+      storeId = dbStore.id;
+      const isAnwar = dbStore.slug === 'anwar-aljuntain';
+      applyStoreToAdmin({
+        id: dbStore.id,
+        slug: dbStore.slug,
+        name: dbStore.name || (isAnwar ? FALLBACK_STORE.name : dbStore.slug),
+        tagline: dbStore.tagline ?? (isAnwar ? FALLBACK_STORE.tagline : ''),
+        description: dbStore.description ?? (isAnwar ? FALLBACK_STORE.description : ''),
+        primary_color: dbStore.primary_color || FALLBACK_STORE.primary_color,
+        primary_dark: dbStore.primary_dark || FALLBACK_STORE.primary_dark,
+        accent_color: dbStore.accent_color || FALLBACK_STORE.accent_color,
+        logo_url: dbStore.logo_url || '',
+        og_image_url: dbStore.og_image_url || (isAnwar ? FALLBACK_STORE.og_image_url : ''),
+        whatsapp_number: dbStore.whatsapp_number || '',
+        custom_domain: dbStore.custom_domain || (isAnwar ? FALLBACK_STORE.custom_domain : ''),
+        default_currency: dbStore.default_currency || 'YER',
+        seo_keywords: dbStore.seo_keywords ?? (isAnwar ? FALLBACK_STORE.seo_keywords : ''),
+        brands: Array.isArray(dbStore.brands) && dbStore.brands.length ? dbStore.brands : isAnwar ? FALLBACK_STORE.brands : [],
+        categories: Array.isArray(dbStore.categories) && dbStore.categories.length ? dbStore.categories : isAnwar ? FALLBACK_STORE.categories : []
+      });
+    }
+
+    async function loadProducts() {
+      let res = await supabase
+        .from('products')
+        .select('code, name, brand, category, image_url, description, price, currency, in_stock, updated_at')
+        .eq('store_id', storeId)
+        .order('code', { ascending: true });
+
+      if (res.error && (res.error.code === '42703' || res.error.code === 'PGRST204')) {
+        supportsExtendedCols = false;
+        res = await supabase.from('products').select('code, name, brand, category, image_url').eq('store_id', storeId).order('code', { ascending: true });
+      } else if (!res.error) {
+        supportsExtendedCols = true;
+      }
+      if (res.error) throw res.error;
+
+      allProducts = res.data || [];
+      statTotalEl.textContent = allProducts.length;
+      const withImg = allProducts.filter((p) => Boolean(p.image_url && String(p.image_url).trim())).length;
+      statWithImgEl.textContent = withImg;
+      statMissingImgEl.textContent = allProducts.length - withImg;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = allProducts.filter((p) => {
+        if (listBrandFilter === 'NO_IMG' && p.image_url) return false;
+        if (listBrandFilter !== 'ALL' && listBrandFilter !== 'NO_IMG' && String(p.brand || '').toUpperCase() !== listBrandFilter) return false;
+        if (q) return `${p.code} ${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(q);
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="helper-text" style="text-align:center; padding:18px 0;">${allProducts.length ? 'لا توجد منتجات مطابقة للبحث أو الفلتر.' : 'لا توجد منتجات محفوظة لهذا المتجر بعد.'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((p) => {
+          const isConfirming = pendingDeleteCode === p.code;
+          const thumbHtml = p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" data-err-thumb="1" />` : '<span>بدون<br/>صورة</span>';
+          return `
+            <div class="list-item">
+              <div class="list-thumb">${thumbHtml}</div>
+              <div class="list-meta">
+                <div class="list-title">${escapeHtml(p.name)}</div>
+                <div class="list-sub">
+                  <span class="sku-pill">${escapeHtml(p.code)}</span>
+                  ${p.brand ? `<span>${escapeHtml(p.brand)}</span><span>•</span>` : ''}
+                  <span>${escapeHtml(p.category || '')}</span>
+                </div>
+              </div>
+              <div class="list-actions">
+                <button type="button" class="btn-sm btn-edit" data-edit="${escapeHtml(p.code)}">تعديل</button>
+                <button type="button" class="btn-sm btn-delete ${isConfirming ? 'confirming' : ''}" data-delete="${escapeHtml(p.code)}">${isConfirming ? 'تأكيد؟' : 'حذف'}</button>
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      listEl.querySelectorAll('img[data-err-thumb]').forEach((img) => {
+        img.addEventListener('error', () => { img.parentElement.innerHTML = '<span>خطأ<br/>صورة</span>'; });
+      });
+      listEl.querySelectorAll('[data-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = allProducts.find((x) => x.code === btn.dataset.edit);
+          if (item) startEdit(item);
+        });
+      });
+      listEl.querySelectorAll('[data-delete]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const code = btn.dataset.delete;
+          if (pendingDeleteCode !== code) {
+            pendingDeleteCode = code;
+            renderProducts();
+            setTimeout(() => { if (pendingDeleteCode === code) { pendingDeleteCode = null; renderProducts(); } }, 4000);
+            return;
+          }
+          await deleteProduct(code);
+        });
+      });
+    }
+
+    function startEdit(item) {
+      editingOriginalCode = item.code;
+      editingOriginalUrl = item.image_url || null;
+      codeEl.value = item.code;
+      nameEl.value = item.name;
+      ensureOption(brandEl, item.brand || '');
+      brandEl.value = item.brand || '';
+      ensureOption(categoryEl, item.category || '');
+      categoryEl.value = item.category || '';
+      descEl.value = item.description || '';
+      priceEl.value = item.price != null ? item.price : '';
+      currencyEl.value = item.currency || activeStore.default_currency || 'YER';
+      inStockEl.checked = item.in_stock !== false;
+      imageUrlEl.value = item.image_url || '';
+      imageFileEl.value = '';
+      compressionBadge.classList.remove('show');
+      formHeading.textContent = `تعديل المنتج: ${item.code}`;
+      editModeBadge.classList.add('show');
+      updatePathPreview();
+      updatePreview(item.image_url || '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      nameEl.focus();
+    }
+
+    function resetForm(clearStatus = false) {
+      form.reset();
+      editingOriginalCode = null;
+      editingOriginalUrl = null;
+      inStockEl.checked = true;
+      currencyEl.value = activeStore.default_currency || 'YER';
+      compressionBadge.classList.remove('show');
+      formHeading.textContent = 'إضافة منتج جديد';
+      editModeBadge.classList.remove('show');
+      updatePathPreview();
+      updatePreview('');
+      if (clearStatus) statusEl.style.display = 'none';
+    }
+
+    async function deleteProduct(code) {
+      pendingDeleteCode = null;
+      const item = allProducts.find((x) => x.code === code);
+      try {
+        setStatus(`جاري حذف المنتج ${code}...`, 'info');
+        const { error } = await supabase.from('products').delete().eq('store_id', storeId).eq('code', code);
+        if (error) throw error;
+        const folder = getStoreFolderSlug();
+        const oldPath = extractStoragePathFromUrl(item?.image_url);
+        if (oldPath && oldPath.startsWith(`${folder}/`)) {
+          supabase.storage.from(BUCKET_NAME).remove([oldPath]).catch(() => {});
+        }
+        if (editingOriginalCode === code) resetForm(false);
+        setStatus(`تم حذف المنتج ${code} بنجاح.`, 'ok');
+        await loadProducts();
+      } catch (err) {
+        setStatus(`تعذر الحذف: ${formatSupabaseError(err)}`, 'err');
+        renderProducts();
+      }
+    }
+
+    // Export Tenant-Specific SEO Files
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function exportSitemapXml() {
+      const origin = normalizeOrigin(activeStore.custom_domain || window.location.origin);
+      const baseLoc = usedQueryStoreParam && !activeStore.custom_domain
+        ? `${origin}/?store=${encodeURIComponent(activeStore.slug)}`
+        : `${origin}/`;
+      const today = new Date().toISOString().slice(0, 10);
+
+      const urlEntries = [
+        `  <url>\n    <loc>${escapeXml(baseLoc)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`
+      ];
+
+      allProducts.forEach((p) => {
+        const u = new URL(baseLoc);
+        u.searchParams.set('product', p.code);
+        const lastmod = (p.updated_at || today).slice(0, 10);
+        const imgBlock = p.image_url
+          ? `\n    <image:image>\n      <image:loc>${escapeXml(p.image_url)}</image:loc>\n      <image:title>${escapeXml(`${p.name}${p.brand ? ' - ' + p.brand : ''} (${p.code})`)}</image:title>\n      <image:caption>${escapeXml(`${p.name}${p.brand ? ' علامة ' + p.brand : ''} قسم ${p.category || ''} - ${activeStore.name}`)}</image:caption>\n    </image:image>`
+          : '';
+        urlEntries.push(`  <url>\n    <loc>${escapeXml(u.toString())}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${imgBlock}\n  </url>`);
+      });
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlEntries.join('\n')}\n</urlset>\n`;
+      downloadTextFile('sitemap.xml', xml, 'application/xml;charset=utf-8');
+      setStatus(`تم تصدير sitemap.xml لمتجر "${activeStore.name}" وفيه ${allProducts.length + 1} رابط.`, 'ok');
+    }
+
+    function exportRobotsTxt() {
+      const origin = normalizeOrigin(activeStore.custom_domain || window.location.origin);
+      const txt = `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin\nDisallow: /s/*/admin\n\nSitemap: ${origin}/sitemap.xml\n`;
+      downloadTextFile('robots.txt', txt, 'text/plain;charset=utf-8');
+      setStatus(`تم تصدير robots.txt لنطاق ${origin}.`, 'ok');
+    }
+
+    // Store Settings Save (Direct if authenticated, or Copy SQL helper during pilot)
+    document.getElementById('save-store-btn').addEventListener('click', async () => {
+      try {
+        const payload = readStoreSettingsPayload();
+        const { error } = await supabase.from('stores').update(payload).eq('id', storeId);
+        if (error) throw error;
+        applyStoreToAdmin({ ...activeStore, ...payload });
+        setStatus('تم حفظ إعدادات المتجر وتحديث الهوية بنجاح.', 'ok', storeStatusEl);
+      } catch (err) {
+        const msg = err instanceof SyntaxError
+          ? 'تأكد من صحة صيغة JSON في حقل العلامات التجارية.'
+          : `${formatSupabaseError(err)} — يمكنك استخدام زر "نسخ SQL لتحديث الإعدادات" وتنفيذه في Supabase SQL Editor الآن.`;
+        setStatus(msg, 'err', storeStatusEl);
+      }
+    });
+
+    document.getElementById('copy-store-sql-btn').addEventListener('click', async () => {
+      try {
+        const p = readStoreSettingsPayload();
+        const sql = `update public.stores set
+  name = '${escapeSqlStr(p.name)}',
+  tagline = ${p.tagline ? `'${escapeSqlStr(p.tagline)}'` : 'null'},
+  description = ${p.description ? `'${escapeSqlStr(p.description)}'` : 'null'},
+  primary_color = '${escapeSqlStr(p.primary_color)}',
+  primary_dark = '${escapeSqlStr(p.primary_dark)}',
+  accent_color = '${escapeSqlStr(p.accent_color)}',
+  whatsapp_number = ${p.whatsapp_number ? `'${escapeSqlStr(p.whatsapp_number)}'` : 'null'},
+  custom_domain = ${p.custom_domain ? `'${escapeSqlStr(p.custom_domain)}'` : 'null'},
+  default_currency = '${escapeSqlStr(p.default_currency)}',
+  logo_url = ${p.logo_url ? `'${escapeSqlStr(p.logo_url)}'` : 'null'},
+  og_image_url = ${p.og_image_url ? `'${escapeSqlStr(p.og_image_url)}'` : 'null'},
+  seo_keywords = ${p.seo_keywords ? `'${escapeSqlStr(p.seo_keywords)}'` : 'null'},
+  categories = '${escapeSqlStr(JSON.stringify(p.categories))}'::jsonb,
+  brands = '${escapeSqlStr(JSON.stringify(p.brands))}'::jsonb
+where slug = '${escapeSqlStr(activeStore.slug)}';`;
+        await navigator.clipboard.writeText(sql);
+        setStatus('تم نسخ أمر SQL لتحديث إعدادات المتجر. الصقه في Supabase SQL Editor واضغط Run.', 'ok', storeStatusEl);
+      } catch (err) {
+        setStatus(err instanceof SyntaxError ? 'تأكد من صحة JSON في حقل العلامات التجارية.' : 'تعذر النسخ التلقائي.', 'err', storeStatusEl);
+      }
+    });
+
+    // Form & File Events
+    codeEl.addEventListener('input', updatePathPreview);
+    brandEl.addEventListener('change', () => { updatePathPreview(); applyBrandPreviewStyle(); });
+    imageUrlEl.addEventListener('input', () => { if (!imageFileEl.files?.length) updatePreview(imageUrlEl.value.trim()); });
+    document.getElementById('clear-url-btn').addEventListener('click', () => {
+      imageUrlEl.value = '';
+      imageFileEl.value = '';
+      compressionBadge.classList.remove('show');
+      updatePreview('');
+    });
+
+    function handleSelectedFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { setStatus('يرجى اختيار ملف صورة فقط (JPG, PNG, WebP).', 'err'); imageFileEl.value = ''; return; }
+      revokeTempObjectUrl();
+      activeObjectUrl = URL.createObjectURL(file);
+      updatePreview(activeObjectUrl, true);
+      compressionBadge.textContent = `جاهزة للضغط والرفع: ${file.name} (${formatBytes(file.size)})`;
+      compressionBadge.classList.add('show');
+    }
+    imageFileEl.addEventListener('change', () => handleSelectedFile(imageFileEl.files?.[0]));
+
+    ['dragenter', 'dragover'].forEach((evt) => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach((evt) => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); }));
+    dropzone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      imageFileEl.files = dt.files;
+      handleSelectedFile(file);
+    });
+
+    resetBtn.addEventListener('click', () => resetForm(true));
+    searchEl.addEventListener('input', renderProducts);
+    document.getElementById('export-sitemap-btn').addEventListener('click', exportSitemapXml);
+    document.getElementById('export-robots-btn').addEventListener('click', exportRobotsTxt);
+
+    document.getElementById('refresh-btn').addEventListener('click', async () => {
+      try {
+        setConnection('', 'جاري التحديث...');
+        await initStore();
+        await loadProducts();
+        setConnection('ok', 'متصل بـ Supabase');
+        hideDiagnostic();
+      } catch (err) {
+        setConnection('err', 'خطأ في الاتصال');
+        showDiagnostic('تنبيه إعدادات Supabase', formatSupabaseError(err));
+      }
+    });
+
+    listBrandFiltersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-brand]');
+      if (!btn) return;
+      listBrandFilter = btn.dataset.brand;
+      listBrandFiltersEl.querySelectorAll('.mini-chip').forEach((c) => c.classList.toggle('active', c === btn));
+      renderProducts();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cleanCode = codeEl.value.trim().toUpperCase();
+      const cleanName = nameEl.value.trim();
+
+      if (!storeId) { setStatus('لا يوجد اتصال بجدول المتاجر (stores). نفّذ supabase_setup.sql أولاً.', 'err'); return; }
+      if (!cleanCode || !cleanName) { setStatus('يرجى تعبئة كود المنتج واسم المنتج.', 'err'); return; }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جاري الحفظ...';
+
+      try {
+        let finalUrl = imageUrlEl.value.trim() || null;
+        let uploadedPath = null;
+        const file = imageFileEl.files?.[0];
+
+        if (file) {
+          setStatus('جاري ضغط الصورة بصيغة WebP ورفعها إلى مجلد المتجر...', 'info');
+          const uploadRes = await uploadCompressedProductImage(file, brandEl.value, cleanCode, editingOriginalUrl || finalUrl);
+          finalUrl = uploadRes.url;
+          uploadedPath = uploadRes.filePath;
+          imageUrlEl.value = finalUrl;
+        }
+
+        const basePayload = {
+          store_id: storeId,
+          code: cleanCode,
+          name: cleanName,
+          brand: brandEl.value,
+          category: categoryEl.value,
+          image_url: finalUrl
+        };
+
+        const rawPrice = priceEl.value.trim();
+        const extendedPayload = {
+          ...basePayload,
+          description: descEl.value.trim() || null,
+          price: rawPrice !== '' ? Number(rawPrice) : null,
+          currency: currencyEl.value,
+          in_stock: inStockEl.checked
+        };
+
+        let saveRes = await supabase.from('products').upsert(supportsExtendedCols ? extendedPayload : basePayload, { onConflict: 'store_id,code' });
+        if (saveRes.error && (saveRes.error.code === '42703' || saveRes.error.code === 'PGRST204')) {
+          supportsExtendedCols = false;
+          saveRes = await supabase.from('products').upsert(basePayload, { onConflict: 'store_id,code' });
+        }
+        if (saveRes.error) throw saveRes.error;
+
+        if (editingOriginalCode && editingOriginalCode !== cleanCode) {
+          await supabase.from('products').delete().eq('store_id', storeId).eq('code', editingOriginalCode);
+        }
+
+        imageFileEl.value = '';
+        editingOriginalCode = cleanCode;
+        editingOriginalUrl = finalUrl;
+        updatePreview(finalUrl);
+
+        setStatus(uploadedPath ? `تم حفظ المنتج ${cleanCode} ورفع الصورة إلى (${uploadedPath}) بنجاح.` : `تم حفظ المنتج ${cleanCode} بنجاح.`, 'ok');
+        hideDiagnostic();
+        await loadProducts();
+      } catch (err) {
+        console.error('Admin save error:', err);
+        const msg = formatSupabaseError(err);
+        setStatus(`تعذر الحفظ: ${msg}`, 'err');
+        if (/Bucket not found|42501|RLS|UNIQUE/i.test(msg)) showDiagnostic('مطلوب إجراء في Supabase', msg);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ المنتج';
+      }
+    });
+
+    // Boot
+    applyStoreToAdmin(FALLBACK_STORE);
+
+    try {
+      await initStore();
+      await loadProducts();
+      setConnection('ok', 'متصل بـ Supabase');
+      hideDiagnostic();
+    } catch (err) {
+      console.error('Admin init error:', err);
+      const msg = formatSupabaseError(err);
+      setConnection('err', 'يتطلب إعداد Supabase');
+      showDiagnostic('تحقق من صلاحيات Supabase', msg);
+      setStatus(`تعذر الاتصال: ${msg}`, 'err');
+      listEl.innerHTML = '';
+      statTotalEl.textContent = '0';
+      statWithImgEl.textContent = '0';
+      statMissingImgEl.textContent = '0';
+    }
+  </script>
+</body>
+</html>

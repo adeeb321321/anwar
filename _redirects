@@ -1,0 +1,6 @@
+# مسارات نظيفة لتعدد المتاجر على Netlify (لا تؤثر على / أو /admin.html)
+/s/:slug/admin   /admin.html   200
+/s/:slug/admin/  /admin.html   200
+/s/:slug         /index.html   200
+/s/:slug/        /index.html   200
+/admin           /admin.html   200
