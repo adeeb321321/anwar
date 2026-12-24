@@ -1887,7 +1887,29 @@
 
     // Boot
     applyStoreBranding(FALLBACK_STORE);
-    fetchCatalog();
+    
+  fetchCatalog();
+    // Wholesale modal controls
+const wholesaleModal = document.getElementById('wholesale-modal');
+const openWholesaleBtn = document.getElementById('open-wholesale-btn');
+const closeWholesaleBtn = document.getElementById('wholesale-close-btn');
+
+if (openWholesaleBtn && wholesaleModal) {
+  openWholesaleBtn.addEventListener('click', () => {
+    wholesaleModal.style.display = 'flex';
+  });
+}
+if (closeWholesaleBtn && wholesaleModal) {
+  closeWholesaleBtn.addEventListener('click', () => {
+    wholesaleModal.style.display = 'none';
+  });
+}
+if (wholesaleModal) {
+  wholesaleModal.addEventListener('click', (e) => {
+    if (e.target === wholesaleModal) wholesaleModal.style.display = 'none';
+  });
+}
+
   </script>
 </body>
 </html>
